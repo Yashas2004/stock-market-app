@@ -1,0 +1,81 @@
+# Stock Market Prediction System Configuration
+
+# Data Configuration
+data:
+  tickers:
+    - AAPL
+    - MSFT
+    - TSLA
+    - GOOG
+  start_date: "2015-01-01"
+  end_date: "2025-10-28"
+  default_ticker: "AAPL"
+
+# Feature Engineering
+features:
+  moving_averages:
+    - 7
+    - 21
+    - 50
+  ema_periods:
+    - 12
+    - 26
+  rsi_period: 14
+  volatility_window: 20
+  
+# Model Configuration
+models:
+  random_state: 42
+  test_size: 0.15
+  validation_size: 0.15
+  
+  # Regression Models
+  regression:
+    linear:
+      fit_intercept: true
+    random_forest:
+      n_estimators: 100
+      max_depth: 10
+      min_samples_split: 5
+      random_state: 42
+    lstm:
+      units: 64
+      dropout: 0.2
+      epochs: 50
+      batch_size: 32
+      sequence_length: 60
+      
+  # Classification Models
+  classification:
+    logistic:
+      max_iter: 1000
+      random_state: 42
+    xgboost:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      random_state: 42
+    lstm:
+      units: 50
+      dropout: 0.2
+      epochs: 50
+      batch_size: 32
+      sequence_length: 60
+
+# Training Configuration
+training:
+  verbose: 1
+  early_stopping_patience: 10
+  
+# Paths
+paths:
+  data_dir: "data"
+  models_dir: "models"
+  logs_dir: "logs"
+  
+# Streamlit Configuration
+streamlit:
+  title: "AI-Driven Stock Market Prediction System"
+  page_icon: "📈"
+  layout: "wide"
+  theme: "dark"
